@@ -1,6 +1,8 @@
+import styles from "../Terms/Terms.module.css";
+
 export const Conditions = () => {
   return (
-    <article>
+    <article className={styles.article}>
       Terms and Conditions for [Website/App Name] Introduction Welcome to
       [Website/App Name] (the "Platform"). By registering for an account,
       accessing, or using our services, you agree to be bound by these Terms and
