@@ -1,29 +1,15 @@
-import type { FormEvent } from "react";
+import type { SubmitEventHandler } from "react";
 import { Link, useNavigate } from "react-router-dom";
 
 import { useRegisterMutation } from "../../api/authApi";
 import styles from "./RegisterForm.module.css";
-
-type ErrorShape = {
-  data?: {
-    message?: string;
-  };
-};
-
-const getErrorMessage = (error: unknown) => {
-  if (typeof error === "object" && error !== null && "data" in error) {
-    const typedError = error as ErrorShape;
-    return typedError.data?.message ?? "Registration failed";
-  }
-
-  return "Registration failed";
-};
+import { getErrorMessage } from "../../../../shared/lib/getErrorMessage.ts";
 
 export const RegisterForm = () => {
   const navigate = useNavigate();
   const [register, { isLoading, isError, error }] = useRegisterMutation();
 
-  const onSubmit = async (event: FormEvent<HTMLFormElement>) => {
+  const onSubmit: SubmitEventHandler<HTMLFormElement> = async (event) => {
     event.preventDefault();
 
     const formData = new FormData(event.currentTarget);
@@ -127,7 +113,11 @@ export const RegisterForm = () => {
         </span>
       </label>
 
-      {isError && <p className={styles.errorText}>{getErrorMessage(error)}</p>}
+      {isError && (
+        <p className={styles.errorText}>
+          {getErrorMessage(error, "Register failed")}
+        </p>
+      )}
 
       <button
         type="submit"

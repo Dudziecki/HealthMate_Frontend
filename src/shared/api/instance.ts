@@ -1,6 +1,6 @@
 import axios from "axios";
 
-import { ACCESS_TOKEN_KEY } from "./features/auth/model/authSlice";
+import { SESSION_KEYS } from "../constants/storage.ts";
 
 export const instance = axios.create({
   baseURL: "http://localhost:8080/api",
@@ -8,7 +8,7 @@ export const instance = axios.create({
 });
 
 instance.interceptors.request.use((config) => {
-  const token = localStorage.getItem(ACCESS_TOKEN_KEY);
+  const token = localStorage.getItem(SESSION_KEYS.ACCESS_TOKEN);
 
   if (token) {
     config.headers.Authorization = `Bearer ${token}`;

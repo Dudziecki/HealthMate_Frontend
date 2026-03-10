@@ -1,39 +1,19 @@
-import type { FormEvent } from "react";
+import type { SubmitEventHandler } from "react";
 
 import { useLazyGetMeQuery, useLoginMutation } from "../../api/authApi";
 import styles from "./LoginForm.module.css";
 import { useNavigate } from "react-router-dom";
-import { resolveRole } from "../../model/resolveRole.ts";
+import { getErrorMessage } from "../../../../shared/lib/getErrorMessage.ts";
+import { getRedirectPathByRole } from "../../model/lib/getRedirectPathByRole.ts";
 
-type ErrorShape = {
-  data?: {
-    message?: string;
-  };
-};
-
-const getErrorMessage = (error: unknown) => {
-  if (typeof error === "object" && error !== null && "data" in error) {
-    const typedError = error as ErrorShape;
-    return typedError.data?.message ?? "Login failed";
-  }
-
-  return "Login failed";
-};
-const getRedirectPathByRole = (roles: string[] | undefined) => {
-  const role = resolveRole(roles);
-
-  if (role === "admin") return "/admin";
-  if (role === "doctor") return "/doctor";
-  if (role === "patient") return "/patient";
-
-  return "/";
-};
 export const LoginForm = () => {
   const [login, { isLoading: isLoginLoading, isError, error }] =
     useLoginMutation();
   const [getMe, { isLoading: isMeLoading }] = useLazyGetMeQuery();
+
   const navigate = useNavigate();
-  const onSubmit = async (event: FormEvent<HTMLFormElement>) => {
+
+  const onSubmit: SubmitEventHandler<HTMLFormElement> = async (event) => {
     event.preventDefault();
 
     const formData = new FormData(event.currentTarget);
@@ -80,7 +60,11 @@ export const LoginForm = () => {
         />
       </label>
 
-      {isError && <p className={styles.errorText}>{getErrorMessage(error)}</p>}
+      {isError && (
+        <p className={styles.errorText}>
+          {getErrorMessage(error, "Login failed")}
+        </p>
+      )}
       {/*{isSuccess && (*/}
       {/*  <p className={styles.successText}>Successfully logged in.</p>*/}
       {/*)}*/}

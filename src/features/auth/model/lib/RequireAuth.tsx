@@ -1,6 +1,6 @@
-import { useAuth } from "./useAuth.ts";
+import { useAuth } from "../useAuth.ts";
 import { Navigate, Outlet } from "react-router-dom";
-import type { Role } from "./authSlice.ts";
+import type { Role } from "../../../../entities/user/model/types.ts";
 
 type RequireAuthProps = {
   allowedRoles: Role[];

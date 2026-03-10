@@ -1,6 +1,6 @@
 import type { AxiosError, AxiosRequestConfig } from "axios";
 import type { BaseQueryFn } from "@reduxjs/toolkit/query";
-import { instance } from "../../instance.ts";
+import { instance } from "./instance.ts";
 
 type AxiosBaseQueryArgs = {
   url: string;

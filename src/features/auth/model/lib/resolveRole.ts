@@ -1,4 +1,4 @@
-import type { Role } from "./authSlice";
+import type { Role } from "../../../../entities/user/model/types.ts";
 
 const hasRole = (roles: string[], role: Role) => {
   const lowerRole = role.toLowerCase();

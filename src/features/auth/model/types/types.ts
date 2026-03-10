@@ -24,3 +24,9 @@ export type RegisterResponse = AuthSuccessResponse | { message: string };
 export interface LogoutResponse {
   message: string;
 }
+
+export type SetCredentialsPayload = {
+  accessToken: string;
+  refreshToken: string;
+  tokenType: string;
+};

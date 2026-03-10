@@ -1,59 +1,37 @@
 import type { PayloadAction } from "@reduxjs/toolkit";
 
 import { createAppSlice } from "../../../shared/hooks/createAppSlice";
+import { getStoredToken } from "../../../shared/lib/getStoredToken.ts";
+import { SESSION_KEYS } from "../../../shared/constants/storage.ts";
+import type { SetCredentialsPayload } from "./types/types.ts";
+import type { User } from "../../../entities/user/model/types.ts";
 
-export type Role = "patient" | "doctor" | "admin";
-
-export type User = {
-  id: number;
-  username: string;
-  email: string;
-  firstName: string;
-  lastName: string;
-  roles: string[];
-  isBlocked: true;
-};
-
-export type AuthState = {
+export interface AuthState {
   accessToken: string | null;
   refreshToken: string | null;
   user: User | null;
-};
-
-export const ACCESS_TOKEN_KEY = "accessToken";
-export const REFRESH_TOKEN_KEY = "refreshToken";
-
-const getStoredToken = (key: string): string | null => {
-  try {
-    return localStorage.getItem(key);
-  } catch {
-    return null;
-  }
-};
+}
 
 const initialState: AuthState = {
-  accessToken: getStoredToken(ACCESS_TOKEN_KEY),
-  refreshToken: getStoredToken(REFRESH_TOKEN_KEY),
+  accessToken: getStoredToken(SESSION_KEYS.ACCESS_TOKEN),
+  refreshToken: getStoredToken(SESSION_KEYS.REFRESH_TOKEN),
   user: null,
-};
-
-type SetCredentialsPayload = {
-  accessToken: string;
-  refreshToken: string;
-  tokenType: string;
 };
 
 export const authSlice = createAppSlice({
   name: "auth",
   initialState,
+  selectors: {
+    authStateSelector: (state) => state,
+  },
   reducers: {
     setCredentials: (state, action: PayloadAction<SetCredentialsPayload>) => {
       const { accessToken, refreshToken } = action.payload;
       state.accessToken = accessToken;
       state.refreshToken = refreshToken;
 
-      localStorage.setItem(ACCESS_TOKEN_KEY, accessToken);
-      localStorage.setItem(REFRESH_TOKEN_KEY, refreshToken);
+      localStorage.setItem(SESSION_KEYS.ACCESS_TOKEN, accessToken);
+      localStorage.setItem(SESSION_KEYS.REFRESH_TOKEN, refreshToken);
     },
     setUser: (state, action: PayloadAction<User | null>) => {
       state.user = action.payload;
@@ -63,11 +41,12 @@ export const authSlice = createAppSlice({
       state.refreshToken = null;
       state.user = null;
 
-      localStorage.removeItem(ACCESS_TOKEN_KEY);
-      localStorage.removeItem(REFRESH_TOKEN_KEY);
+      localStorage.removeItem(SESSION_KEYS.ACCESS_TOKEN);
+      localStorage.removeItem(SESSION_KEYS.REFRESH_TOKEN);
     },
   },
 });
 
 export const { setCredentials, setUser, logout } = authSlice.actions;
+export const { authStateSelector } = authSlice.selectors;
 export const authReducer = authSlice.reducer;

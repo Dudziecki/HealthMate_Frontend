@@ -3,7 +3,7 @@ import { createBrowserRouter } from "react-router-dom";
 import App from "../../../App.tsx";
 import { PageNotFound } from "../../../pages/PageNotFound/PageNotFound.tsx";
 import { withSuspense } from "../../../shared/lib/withSuspense.tsx";
-import { RequireAuth } from "../../../features/auth/model/RequireAuth.tsx";
+import { RequireAuth } from "../../../features/auth/model/lib/RequireAuth.tsx";
 import {
   AdminDashboardPage,
   AdminLayout,

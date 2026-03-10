@@ -1,5 +1,5 @@
 import { createApi } from "@reduxjs/toolkit/query/react";
-import { logout, setCredentials, setUser, type User } from "../model/authSlice";
+import { logout, setCredentials, setUser } from "../model/authSlice";
 import { axiosBaseQuery } from "../../../shared/api/baseQuery.ts";
 import type {
   AuthSuccessResponse,
@@ -8,6 +8,7 @@ import type {
   RegisterRequest,
   RegisterResponse,
 } from "../model/types/types.ts";
+import type { User } from "../../../entities/user/model/types.ts";
 
 export const authApi = createApi({
   reducerPath: "authApi",

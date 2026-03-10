@@ -1,6 +1,6 @@
-import { LoginForm } from "../../../features/auth/ui/login-form/LoginForm";
+import { LoginForm } from "../../../features/auth/ui/LoginForm/LoginForm";
 
-import styles from "../ui/AuthPage.module.css";
+import styles from "../styles/AuthPage.module.css";
 
 export const LoginPage = () => {
   return (
