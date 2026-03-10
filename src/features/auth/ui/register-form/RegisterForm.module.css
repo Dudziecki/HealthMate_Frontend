@@ -60,6 +60,11 @@
   margin-top: 3px;
 }
 
+.info{
+  color: var(--text-color);
+  text-decoration: underline;
+}
+
 .errorText {
   margin: 0;
   color: #ff7b7b;

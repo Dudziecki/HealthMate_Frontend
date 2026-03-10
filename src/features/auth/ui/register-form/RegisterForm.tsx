@@ -1,5 +1,5 @@
 import type { FormEvent } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 import { useRegisterMutation } from "../../api/authApi";
 import styles from "./RegisterForm.module.css";
@@ -115,12 +115,25 @@ export const RegisterForm = () => {
 
       <label className={styles.terms}>
         <input type="checkbox" name="agreeToTerms" required />
-        <span>I have read and agree to the Terms and Conditions</span>
+        <span>
+          I have read and agree to the{" "}
+          <Link to="terms" className={styles.info}>
+            Terms
+          </Link>{" "}
+          and{" "}
+          <Link to="conditions" className={styles.info}>
+            Conditions
+          </Link>
+        </span>
       </label>
 
       {isError && <p className={styles.errorText}>{getErrorMessage(error)}</p>}
 
-      <button type="submit" className={styles.submitButton} disabled={isLoading}>
+      <button
+        type="submit"
+        className={styles.submitButton}
+        disabled={isLoading}
+      >
         {isLoading ? "Loading..." : "Register"}
       </button>
     </form>
