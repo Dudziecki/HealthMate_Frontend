@@ -4,13 +4,13 @@ import { Provider } from "react-redux";
 import { RouterProvider } from "react-router-dom";
 
 import "./index.css";
-import { router } from "./app/router/router";
+import { appRouter } from "./app/providers/router/appRouter.tsx";
 import { store } from "./app/store/store";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <Provider store={store}>
-      <RouterProvider router={router} />
+      <RouterProvider router={appRouter} />
     </Provider>
   </StrictMode>,
 );
