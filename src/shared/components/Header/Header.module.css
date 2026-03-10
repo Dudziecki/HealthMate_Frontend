@@ -1,0 +1,41 @@
+.header {
+    width: 100%;
+    border-bottom: 2px solid var(--border-color);
+    background-color: var(--bg-primary-color);
+}
+
+.headerContainer{
+    padding: 12px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.logoContainer {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding-left:5px;
+}
+
+.logo {
+    color: var(--text-color);
+    font-size: 1.2rem;
+
+}
+
+.fakelogo {
+    background-color: pink;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+}
+
+.headerMenuList{
+    display:flex;
+    gap: 5px;
+    padding-right: 5px;
+}

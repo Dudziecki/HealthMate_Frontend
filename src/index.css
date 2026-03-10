@@ -1,73 +1,68 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    height: 100%;
+    font-size: 14px;
+}
+
+#root {
+    margin: 0 auto;
+    max-width: 2100px;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+}
+
 :root {
-    font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
-    line-height: 1.5;
-    font-weight: 400;
-
-    color-scheme: light dark;
-    color: rgba(255, 255, 255, 0.87);
-    background-color: #242424;
-
-    font-synthesis: none;
-    text-rendering: optimizeLegibility;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
+    --primary-color: rgba(255, 136, 17, 1);
+    --text-color: rgba(255, 255, 255, 1);
+    --button-text-color: rgba(255, 255, 255, 1);
+    --small-text-color: rgba(135, 145, 183, 1);
+    --border-color: rgba(56, 65, 98, 1);
+    --form-bg-color: rgba(21, 26, 45, 1);
+    --bg-primary-color: rgba(14, 18, 35, 1);
+    --bg-secondary-color: rgba(27, 32, 55, 1);
+    --modal-bg-color: rgba(27, 32, 55, 0.5);
 }
 
-a {
-    font-weight: 500;
-    color: #646cff;
-    text-decoration: inherit;
-}
-
-a:hover {
-    color: #535bf2;
+[data-theme="light"] {
+    --primary-color: rgba(255, 136, 17, 1);
+    --text-color: rgba(27, 32, 55, 1);
+    --button-text-color: rgba(255, 255, 255, 1);
+    --small-text-color: rgba(102, 112, 133, 1);
+    --border-color: rgba(224, 226, 231, 1);
+    --form-bg-color: rgba(255, 255, 255, 1);
+    --bg-primary-color: rgba(250, 250, 250, 1);
+    --bg-secondary-color: rgba(255, 255, 255, 1);
+    --modal-bg-color: rgba(27, 32, 55, 0.5);
 }
 
 body {
     margin: 0;
-    display: flex;
-    place-items: center;
-    min-width: 320px;
-    min-height: 100vh;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+    color: var(--text-color);
+    font-weight: 400;
+    font-size: 14px;
+    background-color: var(--bg-secondary-color);
+    height: 100%;
 }
 
-h1 {
-    font-size: 3.2em;
-    line-height: 1.1;
+a {
+    text-decoration: none; /* Убирает подчеркивание */
+    color: inherit; /* Ссылка принимает цвет окружающего текста */
+    cursor: pointer; /* Сохраняет курсор-руку, если нужно */
 }
 
-button {
-    border-radius: 8px;
-    border: 1px solid transparent;
-    padding: 0.6em 1.2em;
-    font-size: 1em;
-    font-weight: 500;
-    font-family: inherit;
-    background-color: #1a1a1a;
-    cursor: pointer;
-    transition: border-color 0.25s;
-}
-
-button:hover {
-    border-color: #646cff;
-}
-
-button:focus,
-button:focus-visible {
-    outline: 4px auto -webkit-focus-ring-color;
-}
-
-@media (prefers-color-scheme: light) {
-    :root {
-        color: #213547;
-        background-color: #ffffff;
-    }
-
-    a:hover {
-        color: #747bff;
-    }
-
-    button {
-        background-color: #f9f9f9;
-    }
+ul, ol {
+    list-style: none; /* Убирает маркеры/цифры */
+    margin: 0;        /* Убирает внешние отступы */
+    padding: 0;       /* Убирает внутренние отступы */
 }
